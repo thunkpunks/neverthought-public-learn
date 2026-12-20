@@ -1,0 +1,48 @@
+{
+  "profile": "neverthought.open-lab.source-manifest.v0.1",
+  "source_repository": "thunkpunks/neverthought-epistemic-risk",
+  "source_commit": "22e1d0e1f45f1f30f831867d11f9e566a8494ce3",
+  "scope": "Selected source snapshots; upstream relative references and historical status labels are retained. Full upstream runtimes are not packaged or retested by this manifest.",
+  "files": [
+    {
+      "path": "README.md",
+      "source_path": "grammar/README.md",
+      "git_blob_sha": "c207d788fcdb65bb4403c8d8a73afb6c9ae9f751",
+      "sha256": "f90e5a932329f2ae7bd4c8694be5985f171af64624bbe2a24e38f89d352e8f59",
+      "bytes": 6281,
+      "relationship": "byte-identical selected source snapshot"
+    },
+    {
+      "path": "grammar.v0.json",
+      "source_path": "grammar/grammar.v0.json",
+      "git_blob_sha": "01e44466bebeb81c7419e47d76af7927613a7aab",
+      "sha256": "465562b62ef426a843130e564eb2b55bc55edf97ae2fcec14dc63e58b6f82ca3",
+      "bytes": 36221,
+      "relationship": "byte-identical selected source snapshot"
+    },
+    {
+      "path": "PRIMITIVES.v1.json",
+      "source_path": "research/warrant-transition-runtime/PRIMITIVES.v1.json",
+      "git_blob_sha": "6a49b54c43a5c2d854080f0056b53fd388833a03",
+      "sha256": "81b2330e40a5dffcb742236323e678e6967b07673df7a1003655cabdefe4639c",
+      "bytes": 4119,
+      "relationship": "byte-identical selected source snapshot"
+    },
+    {
+      "path": "field-syntax-unit.schema.json",
+      "source_path": "sites/neverthought-net/playground/primitives/field-syntax-unit.schema.json",
+      "git_blob_sha": "21c778847b6a5248d63b9dbf2ebf1ea4166bebde",
+      "sha256": "2496f0229ecbc8f063ff2bc6171b57bbfe180fdf67f68218a6c43f7ed86f7c4e",
+      "bytes": 1184,
+      "relationship": "byte-identical selected source snapshot"
+    },
+    {
+      "path": "index.v1.1.json",
+      "source_path": "sites/neverthought-net/playground/primitives/index.v1.1.json",
+      "git_blob_sha": "041d2b1d54d43dbbdfa048acd4ef346080f05314",
+      "sha256": "f3b164ad26a7c292a0f20a7c59a442441d3699bbc2567dd5b95ba043a14153f8",
+      "bytes": 4977,
+      "relationship": "byte-identical selected source snapshot"
+    }
+  ]
+}

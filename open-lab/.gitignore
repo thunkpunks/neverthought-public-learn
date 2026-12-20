@@ -1,0 +1,11 @@
+dist/
+runs/
+__pycache__/
+*.pyc
+*.tar.gz
+experiments/.working/
+.DS_Store
+.codex/
+.env
+.env.*
+

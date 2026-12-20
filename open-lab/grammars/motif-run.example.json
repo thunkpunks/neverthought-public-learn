@@ -1,0 +1,70 @@
+{
+  "schema": "neverthought.motif.run.v0.1",
+  "run_id": "EXAMPLE-A-IDENTITY-025",
+  "recorded_at": "2026-12-20T00:00:00Z",
+  "experiment": "NT-ROSETTA-ONSET-OFFSET",
+  "adapter_version": "0.1.0",
+  "fixture": {
+    "id": "A",
+    "source_commit": "22e1d0e1f45f1f30f831867d11f9e566a8494ce3",
+    "reference_archive_sha256": "88878caeeb8f6969157c0a19ac5381110cc567cfbe07a2fd2e3de2b933d83c53",
+    "original_wav_sha256": "c9af12a0ba0be0c1430982140b6c95fe4db831b4494fa2a7dab84404a0735aa4",
+    "original_midi_sha256": "0af0976ebb118e8ddf165c020475b3cc07c89bfe96f911ccf911b8f3446da24e",
+    "original_excerpt_wav_sha256": "3e0af20d537b75dc05172eecb5afba1000325540ee70ce21b90e461fea3c69c0",
+    "declared_source_operation": "none"
+  },
+  "observation_rule": {
+    "kind": "first_absolute_PCM_sample_strictly_greater_than_channel_peak_fraction",
+    "event_percent": 2.5,
+    "cue_percent": 2.5,
+    "peak_basis": "entire_available_excerpt",
+    "sample_rate_hz": 48000,
+    "origin_sample": 24000,
+    "window_frames": 14400,
+    "period_samples": 28800
+  },
+  "intervention": {
+    "name": "identity",
+    "sample_shifts": {
+      "event": 0,
+      "cue": 0
+    },
+    "note": "One adapter operation applied to the original excerpt; changes do not compose across selections."
+  },
+  "programmed": {
+    "event_sample": 30240,
+    "cue_sample": 28800,
+    "gap_samples": 1440
+  },
+  "measured": {
+    "event_sample": 30240,
+    "cue_sample": 28800,
+    "gap_samples": 1440,
+    "event_delay_samples": 0,
+    "cue_delay_samples": 0,
+    "gap_error_samples": 0
+  },
+  "derived_wav": {
+    "sha256": "3e0af20d537b75dc05172eecb5afba1000325540ee70ce21b90e461fea3c69c0",
+    "digest_status": "COMPUTED_ON_EXPORTED_PCM",
+    "bytes": 57644
+  },
+  "footing": {
+    "regime": "in_silico",
+    "acquisition": "frozen_synthetic_PCM_fixture",
+    "observer": "motif-core.js local browser adapter",
+    "independence": "NOT_ESTABLISHED"
+  },
+  "standing": {
+    "kind": "LOCAL_MEASUREMENT",
+    "external_authority": "NOT_ASSESSED",
+    "perceptual_claim": "NOT_TESTED",
+    "physical_effect": "NOT_TESTED"
+  },
+  "limits": [
+    "Open-book exercise; not a blind evaluation.",
+    "A first accepted sample does not establish when a physical process began.",
+    "No human audibility, musical significance or live timing claim.",
+    "A digest identifies exported bytes; it does not independently witness the measurement."
+  ]
+}

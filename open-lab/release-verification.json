@@ -1,0 +1,44 @@
+{
+  "schema": "neverthought.open-lab.verification.v0.1",
+  "release": "0.1.0",
+  "date": "2026-12-20",
+  "status": "LOCAL_RELEASE_CHECKS_PASS",
+  "reference_archive_sha256": "88878caeeb8f6969157c0a19ac5381110cc567cfbe07a2fd2e3de2b933d83c53",
+  "checks": [
+    {
+      "command": "python3 experiments/run.py --output runs/release-verification-licensed",
+      "result": "LOCAL_CONFORMANCE_PASS",
+      "scope": "Archive and member integrity, contained extraction and preserved MIDI/WAV audit."
+    },
+    {
+      "command": "node experiments/check-motif.cjs",
+      "result": "PASS",
+      "source_backed_case_threshold_rows": 24,
+      "pcm_transformation_conditions": 72,
+      "scope": "Exact original excerpt identity, declared detector readback and transformation invariants, missing observations, ties-to-even and export limits."
+    },
+    {
+      "command": "node --check web/motif-ui.js",
+      "result": "PASS",
+      "scope": "JavaScript syntax."
+    },
+    {
+      "method": "JSON Schema Draft 2020-12 validation with format checking",
+      "result": "PASS",
+      "scope": "The generated motif-run.example.json conforms to motif-run.schema.json."
+    },
+    {
+      "method": "Interactive browser inspection",
+      "result": "PASS",
+      "scope": "Landing-page case switch, A/C event quantisation, F detector change, run JSON and WAV downloads, equality of exported WAV digest and downloaded bytes, desktop and 390px frame layouts without horizontal body overflow."
+    }
+  ],
+  "limitations": [
+    "Checks were performed during development with disclosed fixtures and expected results.",
+    "These are correlated conformance and release checks, not independent experimental trials.",
+    "A narrow browser frame is not a physical mobile-device test.",
+    "No biological, physical-deployment, human-perception or independent-witness result is asserted.",
+    "The snapshot grammars are not the complete upstream runtime; the proposed field-syntax-unit schema remains schema-only.",
+    "The reproducible source archive and its complete file list are recorded separately in manifest.json."
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "profile": "neverthought.motif.sources.v0.1",
+  "source_archive_sha256": "a655a27293045483145c6c9a67e97b3502de010daa87c1ef1693c0e49f25d850",
+  "source_archive_name": "NT-ROSETTA-ONSET-001.zip",
+  "source_commit": "22e1d0e1f45f1f30f831867d11f9e566a8494ce3",
+  "reference_zip_sha256": "88878caeeb8f6969157c0a19ac5381110cc567cfbe07a2fd2e3de2b933d83c53",
+  "selection": "Scientific fixture/audit subset plus the release licences and attribution notice. No judge keys, participant packets, private chat exports or upstream runtime modules are included.",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "04e0c062a0a4b0fa071039dbb1d706a13e4bb3c11614dba7ee223459bfff080e",
+      "relation": "RELEASE_LICENCE_OR_NOTICE_COPIED_FROM_KIT_ROOT"
+    },
+    {
+      "path": "LICENSE-CONTENT.md",
+      "sha256": "131ed1a0b6872f9515eac47694f98410c333f83a31d9574b7496c81db7f0eddd",
+      "relation": "RELEASE_LICENCE_OR_NOTICE_COPIED_FROM_KIT_ROOT"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "2a49dc8e8cede9875e2b0f5ee0b7cd337a8bd282342c4ec788652f676de7ae68",
+      "relation": "RELEASE_LICENCE_OR_NOTICE_COPIED_FROM_KIT_ROOT"
+    },
+    {
+      "path": "audit.py",
+      "sha256": "b08307fe772586b0b703623a140557504d573599064b0272094f9b394f77ff1e",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "contract.md",
+      "sha256": "937bc524bd284c25ed79b1c26ce4e8c6f9907fcc7518575b79db9fd6b41e9302",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixture-blobs.json",
+      "sha256": "e9f4df1cf1d40be35a7b572db744d1f088a55d40c8baf49a2b60e3ecfb30c76d",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/0af0976e.mid",
+      "sha256": "0af0976ebb118e8ddf165c020475b3cc07c89bfe96f911ccf911b8f3446da24e",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/0af0976e.wav",
+      "sha256": "c9af12a0ba0be0c1430982140b6c95fe4db831b4494fa2a7dab84404a0735aa4",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/0af0976es.mid",
+      "sha256": "0af0976ebb118e8ddf165c020475b3cc07c89bfe96f911ccf911b8f3446da24e",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/0af0976es.wav",
+      "sha256": "a371a162b75f8fa5dfc913c6d6d47da3fdde43856bba8080c436fb30cc8827c8",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/2c462929.mid",
+      "sha256": "2c4629299f2925c8dc16419a9739ae4eb4904b31403a4f871c4cc8d29fe688e7",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/2c462929.wav",
+      "sha256": "1e47cc434ad8cd1f5c8a1aab7f7d34b50818c56da45ebaee627db51f0810be57",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/772490b1.mid",
+      "sha256": "772490b13961426712d0742a0f5abf7911a0e9beebc9738955b2baff6e10d273",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/772490b1.wav",
+      "sha256": "0dfb82ff0db0fe8da42c179230945d0b096d656317fbf8a6ef06b6c556bd5f02",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/ca9f0447.mid",
+      "sha256": "ca9f04478ac3fcbbf218ddc581d1b92f42c49ef7fce44e1733f5377dce000168",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "fixtures/ca9f0447.wav",
+      "sha256": "7bc9bf3ea2ed858f36d8a04f3c56a607248e0b6e1471d12c3bdd46da1998ff06",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "manifest.v1.json",
+      "sha256": "cf2db99257fbb9f77188805431cd0c0a96dd18b19e968a889e6879ac39e42182",
+      "relation": "METADATA_NARROWED_FIXTURE_ENTRIES_UNCHANGED"
+    },
+    {
+      "path": "measurements.csv",
+      "sha256": "b4b6ed47c05059a2f431bb366355fb2304b37472fb57c2082ff82ea318b8f711",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "receipts.v1.json",
+      "sha256": "f1a6dfaccfbc615dac09669981962d4c68d08c97ea55da49a1f6df845b712da5",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "seed.py",
+      "sha256": "b2de26c435cf30dbbb0fd007239454ce54946c64805c086701a61351140bc5c9",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    },
+    {
+      "path": "subsets.csv",
+      "sha256": "8d2ecae961fec179cb0e262b0defffd41ea041c1399cd4fc9edd0addbce552c6",
+      "relation": "UNCHANGED_FROM_SOURCE_ARCHIVE"
+    }
+  ],
+  "scope": "Local synthetic replay. No independent observer, listener study or physical action is established.",
+  "licensing": {
+    "code": "Apache-2.0",
+    "content": "CC-BY-4.0",
+    "included_notices": [
+      "LICENSE",
+      "LICENSE-CONTENT.md",
+      "NOTICE.md"
+    ],
+    "notice_source": "Byte-for-byte copies from the Open Lab release root."
+  }
+}

@@ -1,0 +1,588 @@
+{
+  "grammar": "nt-crossing-grammar",
+  "version": "0.3.0",
+  "label": "proposed",
+  "ceiling": "A description of the vocabulary and rules this repository already uses, extracted so they can be read in one place and later reused. Each entry points to the code, register entry or test it comes from; the grammar adds no claim of its own. Entries marked tested cite a tested claim; everything else is proposed. It is a grammar of admission: it says how a crossing is declared, checked, labelled and refused. Its generative half is listed under open and drafted under generative; it has earned nothing yet.",
+  "sources": {
+    "claims": "public/registry/claims.v1.json",
+    "non_claims": "public/registry/non-claims.v1.json",
+    "findings": "src/lib/attacks.ts"
+  },
+
+  "verdict_sets": [
+    { "id": "outcome", "values": ["EXECUTE", "HOLD"], "source": "src/lib/kernel/types.ts", "symbol": "Outcome",
+      "gloss": "What the gate decides for one declared crossing. EXECUTE only when every check is PASS." },
+    { "id": "reason_code", "values": ["UNAVAILABLE", "INVALID", "EXPIRED", "UNAUTHORIZED", "INVARIANT_FAILED", "POLICY_DENIED", "INPUT_BINDING_FAILED", "REPLAY_FAILED", "UNRESOLVED"], "source": "src/lib/kernel/types.ts", "symbol": "ReasonCode",
+      "gloss": "Why a check did not pass. A HOLD carries every reason that applies (C-121)." },
+    { "id": "check_status", "values": ["PASS", "FAIL", "UNAVAILABLE", "UNMEASURABLE"], "source": "src/lib/kernel/types.ts", "symbol": "CheckStatus",
+      "gloss": "One check's result. UNAVAILABLE and UNMEASURABLE never become PASS, by default or by display." },
+    { "id": "evidence_tier", "values": ["E1", "E2", "E3", "E4", "E5"], "source": "src/lib/kernel/types.ts", "symbol": "EvidenceTier",
+      "gloss": "How strongly an evidence item is corroborated: self-attested, single-source, corroborated, independently verified, adversarially tested. A total order." },
+    { "id": "value_status", "values": ["known", "pending", "disputed"], "source": "src/lib/uncertainty.ts", "symbol": "ValueStatus",
+      "gloss": "U_V: uncertainty about observed values inside the declared consequence model." },
+    { "id": "structure_status", "values": ["supported", "challenged", "untested"], "source": "src/lib/uncertainty.ts", "symbol": "StructureStatus",
+      "gloss": "U_S: uncertainty about whether the declared model contains the relevant paths. No class is supported." },
+    { "id": "match", "values": ["MATCH", "PARTIAL", "NO_MATCH"], "source": "research/direction/d7/common.py", "symbol": "D1 matching rule",
+      "gloss": "How a reconstructed path is graded against a hidden one: same source and effect; same effect from another source; neither." },
+    { "id": "perception", "values": ["TRUE", "FALSE", "WITHIN_TOLERANCE", "UNRESOLVED"], "source": "public/registry/research/crossing-desk/perception-v1/deck.json", "symbol": "verdict",
+      "gloss": "How a look is graded against a measurement: right, wrong, too small to resolve, or a fact the drawing does not contain." },
+    { "id": "claim_label", "values": ["proposed", "tested"], "source": "public/registry/claims.v1.json", "symbol": "label",
+      "gloss": "The ceiling a claim may be quoted at. Writing a protocol is not running it." },
+    { "id": "route_status", "values": ["STOPPED", "WAITING", "REROUTED", "UNOBSERVED"], "source": "src/lib/displacement.ts", "symbol": "RouteStatus",
+      "gloss": "What happened to work after a HOLD. A proposed representation, not a built capability: the status is UNOBSERVED unless a runtime event record establishes otherwise, and no runtime here emits one. A hold never implies a stop, a wait or a reroute; a declared route is reported apart, never as established. Exercised only on the synthetic XS-1 case." }
+  ],
+
+  "nouns": [
+    { "id": "crossing", "gloss": "One proposed, typed state transition, declared by a proposer.", "source": "src/lib/kernel/types.ts" },
+    { "id": "class", "gloss": "What a domain must supply for a crossing of its kind: evidence requirements, authority requirements, policy, invariants and a declared consequence model.", "source": "public/registry/classes" },
+    { "id": "declared_path", "gloss": "A route in a class's consequence model from a source field to an effect. A partial map, not the system (NC-38).", "source": "src/lib/kernel/types.ts" },
+    { "id": "evidence_item", "gloss": "A content-hashed item with a subject, tier, capture time, validity and the proposal it binds to.", "source": "src/lib/kernel/types.ts" },
+    { "id": "check", "gloss": "One test the gate applies, with a status, a reason when it does not pass, and what would resolve it.", "source": "src/lib/kernel/types.ts" },
+    { "id": "determination", "gloss": "The gate's record for one crossing at one record time: outcome, reasons, checks, evidence used. Replayable.", "source": "src/lib/kernel/gate.ts" },
+    { "id": "archetype", "gloss": "A named way a crossing goes wrong, read from a determination. Hand-written; registry evidence status is proposed.", "source": "public/registry/archetypes.v1.json" },
+    { "id": "claim", "gloss": "A sentence the site asserts, with a label that is its quoting ceiling and the evidence it rests on.", "source": "public/registry/claims.v1.json" },
+    { "id": "non_claim", "gloss": "A sentence the site explicitly does not assert, with the reason.", "source": "public/registry/non-claims.v1.json" },
+    { "id": "protocol", "gloss": "A preregistered direction: question, materials, hypotheses with falsifiers, analysis, stopping rule, frozen by hash.", "source": "public/registry/research/direction" },
+    { "id": "oracle", "gloss": "What a substrate's verdicts are graded against: an observed fee, a sealed world specification, the rendered pixels. Each substrate needs its own.", "source": "research/direction/d7/grade_ranking.py" },
+    { "id": "chain", "gloss": "An ordered sequence of crossings, or of checks, whose joint traversal is what bears consequence: a walk on the crossings graph, a delegation chain, a feedback cycle. The unit of consequence; the crossing stays the unit of warrant, so no existing receipt changes meaning. No chain is gated as a unit, and walks are unmeasured (NC-35).", "source": "src/lib/walkgraph.ts" }
+  ],
+
+  "productions": [
+    { "id": "P-DECIDE", "form": "declare(crossing, class) -> gate -> determination", "status": "tested", "evidence": "C-118",
+      "gloss": "The gate decides one declared crossing. The determination does not depend on the order evidence is listed in." },
+    { "id": "P-REASSESS", "form": "observe(consequence) -> reassess(determination) -> determination'", "status": "proposed", "source": "src/lib/observations.ts",
+      "gloss": "An observation is recorded against a determination and may challenge the class's structure; it never rewrites the earlier record." },
+    { "id": "P-MUTATE", "form": "mutate(warranted example, m) -> mutant", "status": "tested", "evidence": "C-66", "source": "src/lib/mutations.ts",
+      "operators": ["drop-evidence", "lower-tier", "rebind-evidence", "expire-evidence", "self-authorise", "self-approve", "lengthen-delegation", "straddle-range", "break-invariant", "split-mappings", "execute-early"],
+      "gloss": "Break a warranted example one way at a time; each mutant must hold for exactly its predeclared reason." },
+    { "id": "P-COMPOSE", "form": "mutate(mutate(example, a), b)", "status": "tested", "evidence": "C-121", "source": "research/direction/d10/census/README.md",
+      "gloss": "Two mutations in sequence. Governed by law L-UNION. Mutations do not commute: one can delete or undo the other's target (absorption)." },
+    { "id": "P-RECONSTRUCT", "form": "traces -> ranking(candidate paths) -> grade(match, sealed spec)", "status": "tested", "evidence": "C-117", "source": "research/direction/d7",
+      "gloss": "Rank candidate omitted paths from execution traces and grade them once, after the reveal. Can challenge a declared structure, never support it (NC-34)." },
+    { "id": "P-PREREGISTER", "form": "protocol -> hash -> freeze -> seal(ground truth) -> reveal -> grade once", "status": "proposed", "source": "tests/direction.test.ts",
+      "gloss": "Every direction is written, reviewed adversarially, pinned by hash and frozen before it runs; each step is pushed so the push log orders them." },
+    { "id": "P-LABEL", "form": "label(crossing) = { is, is_not, resemblance_stops }", "status": "proposed", "source": "grammar/README.md",
+      "gloss": "Every machine-mediated crossing carries what it is, what it is not, and where its resemblance to the thing it borrows from stops. Applied below to the actuarial terms." },
+    { "id": "P-ACCUMULATE", "form": "crossings sharing { model | vendor | policy | data source | feedback cycle } -> accumulation reading", "status": "proposed", "source": "src/lib/accumulation.ts",
+      "gloss": "Crossings that share a dependency are read together, as a portfolio." },
+    { "id": "P-WALK", "form": "crossing_1 -> crossing_2 -> ... -> crossing_n  (a chain)", "status": "proposed", "source": "src/lib/walkgraph.ts",
+      "gloss": "A chain is read link by link from its base, one crossing or support per link, as the crossings-graph prototype's chain view does. Each link keeps its own determination; the chain adds none. Walks over the repository's own runs and over an open workspace are built in src/lib/walkgraph.ts and src/lib/workspacewalk.ts." },
+    { "id": "P-ROUTE", "form": "hold(crossing_A) -> route_record{ status in route_status, to: crossing_B | null, workload_ref, provenance: observed | declared | none }", "status": "proposed", "source": "src/lib/displacement.ts",
+      "gloss": "A proposed representation linking a held crossing to what happened to its work, with workload_ref, provenance and event_ref. Only a runtime event record would establish a route; a declared record describes one and leaves the established status UNOBSERVED. Only a shared, declared workload_ref would join crossings at different providers; a content match is a heuristic. No runtime here emits route events or shared workload identities. Added because the synthetic XS-1 case needs a relation the grammar could not express; it adds no register and gates no chain." }
+  ],
+
+  "rules": [
+    { "id": "R-CEILING", "statement": "No claim is quoted above its label.", "source": "NC-36" },
+    { "id": "R-NO-SUPPORT-BY-RECONSTRUCTION", "statement": "Reconstruction can challenge a declared structure but never support it.", "source": "NC-34" },
+    { "id": "R-TIES-UNRESOLVED", "statement": "Differing evidence for one subject that became available at the same moment is UNRESOLVED; listing order decides nothing.", "source": "C-118" },
+    { "id": "R-STRADDLE", "statement": "A declared range that straddles its limit is UNMEASURABLE, never PASS.", "source": "src/lib/kernel/gate.ts" },
+    { "id": "R-NO-SUM", "statement": "Costs are kept as separate typed components and never summed, so no walk minimises a number.", "source": "NC-35" },
+    { "id": "R-NO-PRICE", "statement": "No risk score, price, premium or rating is produced.", "source": "NC-03" },
+    { "id": "R-NOT-A-REGULATOR", "statement": "The gate decides whether one crossing proceeds; it does not act on, track or steer the system, and a class's model is not the system.", "source": "NC-38" },
+    { "id": "R-FAIL-CLOSED", "statement": "UNAVAILABLE and UNMEASURABLE never become PASS.", "source": "src/lib/kernel/types.ts" },
+    { "id": "R-COMMON-MODE", "statement": "Steps in a chain are not treated as independent until their warrant sources have been checked: a shared model, vendor, policy source or data source, a trust root the proposer controls, or an observation with no independence basis.", "source": "src/lib/accumulation.ts" },
+    { "id": "R-ATTRIBUTION", "statement": "Consequence is attributed to a single step or to a chain only on a test that can tell them apart. Attributing a step's effect to the chain is as much a category error as attributing the chain's effect to one step.", "source": "research/direction/d9/engine.py" }
+  ],
+
+  "laws": [
+    { "id": "L-UNION", "status": "tested", "evidence": "C-121", "found_false_by": "ADV-F6",
+      "statement": "On every warranted example of the four classes, two mutations hold for exactly the union of the reasons each holds for alone, unless one absorbs the other.",
+      "consequence": "Composing the battery on the gate generates no structure the singles do not already show. Interaction structure that a reconstructor must find lives in worlds, not in the gate." }
+  ],
+
+  "borrowed_terms": {
+    "source": "src/app/method/page.tsx",
+    "gloss": "Actuarial terms the site borrows, each with where the resemblance stops. The first two columns are the method page's mapping; the stops are this grammar's.",
+    "terms": [
+      { "term": "Exposure unit", "is": "The crossing: one proposed, typed state transition.", "is_not": "A measure of exposure such as a sum insured or an exposure period.", "resemblance_stops": "Crossings are counted, not weighted; nothing scales a crossing by its size." },
+      { "term": "Peril", "is": "A risk archetype.", "is_not": "An event with an estimated rate.", "resemblance_stops": "Archetypes are hand-written readings of a determination; none has frequency data." },
+      { "term": "Hazard", "is": "Conditions that make an unwarranted crossing likelier: review ratio above policy, authority drift, self-certification, hidden coupling.", "is_not": "A quantified change in loss rate.", "resemblance_stops": "The site reads the condition as present or absent; it does not estimate how much likelier it makes anything." },
+      { "term": "Frequency", "is": "HOLD rate per crossing class.", "is_not": "A loss frequency.", "resemblance_stops": "A HOLD is a refusal to cross, not a loss, and every rate shown is over synthetic examples." },
+      { "term": "Severity", "is": "Irreversibility and loss of reachable future states.", "is_not": "A monetary amount or a loss distribution.", "resemblance_stops": "Severity is categorical and is never converted to money." },
+      { "term": "Incurred but not reported (IBNR)", "is": "Epistemic IBNR: crossings that executed while held, or before they were determined.", "is_not": "A reserve amount.", "resemblance_stops": "Epistemic IBNR is counted. Nothing projects it to an ultimate or holds money against it; reserving for structure not yet seen is listed under open." },
+      { "term": "Accumulation", "is": "Crossings sharing a model, vendor, policy or data source; feedback loops.", "is_not": "A correlation estimate or an aggregate exposure.", "resemblance_stops": "Shared dependencies are listed; how strongly they correlate is not estimated." },
+      { "term": "Moral hazard", "is": "Self-certification: the verifier is not the verified.", "is_not": "A model of the proposer's incentives.", "resemblance_stops": "The gate checks declared authority, not why anyone would misstate it." },
+      { "term": "Credibility", "is": "Evidence labels: proposed, preprint, tested, published.", "is_not": "A credibility weight blending own and collateral experience.", "resemblance_stops": "Labels are ordinal ceilings; nothing is weighted or blended." },
+      { "term": "Warranties and conditions", "is": "HOLD reasons with what is required to resolve them.", "is_not": "A contractual term.", "resemblance_stops": "A resolution instruction binds no one; it says what would change the determination." },
+      { "term": "Exclusions", "is": "Non-claims, and each archetype's exclusion candidate.", "is_not": "Excluded losses.", "resemblance_stops": "Non-claims exclude sentences from what the site asserts, not events from cover." },
+      { "term": "Claims adjudication", "is": "Reconstruction from receipts, with valid time and record time kept apart.", "is_not": "Settlement or payment.", "resemblance_stops": "Replay shows a determination is consistent with its record, not that the record is true." }
+    ]
+  },
+
+  "registers": [
+    {
+      "id": "deictic",
+      "role": "anchor",
+      "gloss": "Where a claim is said from: who, when, where, which statement, under which class version. Dropping an anchor widens the claim (deictic collapse).",
+      "named_in_repo": true,
+      "source": "src/lib/graph.ts"
+    },
+    {
+      "id": "ludic",
+      "role": "earn",
+      "gloss": "Rule-bound play in the reversible region, with rules fixed before play: the mutation and adversarial batteries, the sealed run-once directions, the crossing desk.",
+      "named_in_repo": false,
+      "source": "src/lib/mutations.ts"
+    },
+    {
+      "id": "fugal",
+      "role": "carry",
+      "gloss": "One subject in many voices: the same verdict sets and questions restated across substrates, with what is kept and where the resemblance stops.",
+      "named_in_repo": false,
+      "source": "src/lib/desk.ts"
+    },
+    {
+      "id": "actuarial",
+      "role": "weigh",
+      "gloss": "Consequence, its paths, clocks, reversibility and bearer, and a reserve for structure not yet seen. Never a price, score or sum.",
+      "named_in_repo": true,
+      "source": "src/app/method/page.tsx"
+    },
+    {
+      "id": "aporetic",
+      "role": "bound",
+      "gloss": "What is not known, held as a place to stand: HOLD with reasons, UNAVAILABLE and UNMEASURABLE never PASS, structure untested, the ceiling and the non-claims.",
+      "named_in_repo": true,
+      "source": "src/lib/uncertainty.ts"
+    }
+  ],
+
+  "sentence_form": {
+    "status": "proposed",
+    "version": "0.3.0",
+    "order": [
+      "deictic",
+      "ludic",
+      "fugal",
+      "actuarial",
+      "aporetic"
+    ],
+    "form": "Said by S, at record time t_r (valid from t_v), from origin G, of statement sigma: under class K@h, crossing X from substrate A to substrate B, on evidence E at tier T, available by t_r; earned by play P under rules fixed at t_p, outcome pi; carrying invariants I from A to B, resemblance stops at R; the declared model predicts consequence C on paths Pi, returning by tau, reversibility rev, borne by W; observed O; reserve held for unseen structure: Q, unpriced; gate: g (reasons r, each with what would resolve it); U_V = v, U_S = s, kept apart; open: what would move s; this sentence's ceiling: L; not claimed: NC-n.",
+    "compact": "S@t_r(t_v)/G<sigma>: K@h, X: A->B | E/T, available <= t_r; P(t_p) = pi; keeps I, stops at R; C / Pi / tau / rev / W; O; Q unpriced; g(r -> resolve); U_V || U_S; open; L; not NC",
+    "gloss": "A sentence any agent can emit about a crossing, in all five registers, that keeps its anchors, its ceiling and its stops attached. Anchored first, weighed next, bounded last.",
+    "slots": [
+      {
+        "id": "S",
+        "register": "deictic",
+        "meaning": "Who says it: the principal or speaker.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "t_r",
+        "register": "deictic",
+        "meaning": "Record time of the determination.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "t_v",
+        "register": "deictic",
+        "meaning": "Valid time the crossing claims.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "G",
+        "register": "deictic",
+        "meaning": "Origin the sentence is said from.",
+        "source": "public/llms.txt",
+        "fillable_now": true
+      },
+      {
+        "id": "sigma",
+        "register": "deictic",
+        "meaning": "The statement the sentence binds to.",
+        "source": "src/lib/graph.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "K@h",
+        "register": "deictic",
+        "meaning": "Class and version hash, so the sentence replays under archived classes.",
+        "source": "public/registry/classes/archive",
+        "fillable_now": true
+      },
+      {
+        "id": "X",
+        "register": "deictic",
+        "meaning": "The declared crossing.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "A->B",
+        "register": "fugal",
+        "meaning": "Substrates the crossing moves between.",
+        "source": "src/lib/desk.ts",
+        "fillable_now": false,
+        "note": "Named for the crossing desk's audio and numeric substrates only; no class declares its substrates yet."
+      },
+      {
+        "id": "E/T",
+        "register": "deictic",
+        "meaning": "Evidence and its tier, available by t_r.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "P",
+        "register": "ludic",
+        "meaning": "The play that earned the warrant: a battery, a direction, the desk.",
+        "source": "src/lib/mutations.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "t_p",
+        "register": "ludic",
+        "meaning": "When the rules of play were fixed; must precede play.",
+        "source": "public/registry/research/direction",
+        "fillable_now": true
+      },
+      {
+        "id": "pi",
+        "register": "ludic",
+        "meaning": "Outcome of the play.",
+        "source": "src/lib/attacks.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "I",
+        "register": "fugal",
+        "meaning": "Invariants kept from A to B.",
+        "source": "src/lib/desk.ts",
+        "fillable_now": false,
+        "note": "Partial: the desk's is / isn't / where-it-stops labels."
+      },
+      {
+        "id": "R",
+        "register": "fugal",
+        "meaning": "Where the resemblance stops.",
+        "source": "src/app/method/page.tsx",
+        "fillable_now": false,
+        "note": "Partial: the borrowed terms carry it; crossings do not yet."
+      },
+      {
+        "id": "C",
+        "register": "actuarial",
+        "meaning": "Consequence the declared model predicts.",
+        "source": "public/registry/schemas/crossing-class.v0.schema.json",
+        "fillable_now": true
+      },
+      {
+        "id": "Pi",
+        "register": "actuarial",
+        "meaning": "Declared consequence paths.",
+        "source": "public/registry/schemas/crossing-class.v0.schema.json",
+        "fillable_now": true
+      },
+      {
+        "id": "tau",
+        "register": "actuarial",
+        "meaning": "When consequence can return (consequence clock).",
+        "source": "src/lib/graph.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "rev",
+        "register": "actuarial",
+        "meaning": "Reversibility of the action.",
+        "source": "public/registry/schemas/crossing-class.v0.schema.json",
+        "fillable_now": true
+      },
+      {
+        "id": "W",
+        "register": "actuarial",
+        "meaning": "Who bears the consequence.",
+        "source": null,
+        "fillable_now": false,
+        "note": "Not recorded anywhere yet."
+      },
+      {
+        "id": "O",
+        "register": "actuarial",
+        "meaning": "Observed consequence.",
+        "source": "src/lib/observations.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "Q",
+        "register": "actuarial",
+        "meaning": "Reserve held for consequence structure not yet seen, unpriced.",
+        "source": null,
+        "fillable_now": false,
+        "note": "O-RESERVE is unearned. Epistemic IBNR in src/lib/accumulation.ts counts executions without warrant; it is not a reserve."
+      },
+      {
+        "id": "g",
+        "register": "aporetic",
+        "meaning": "Gate outcome.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "r",
+        "register": "aporetic",
+        "meaning": "Reason codes, each with what would resolve it.",
+        "source": "src/lib/kernel/types.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "U_V",
+        "register": "aporetic",
+        "meaning": "Value status.",
+        "source": "src/lib/uncertainty.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "U_S",
+        "register": "aporetic",
+        "meaning": "Structure status, never combined with U_V.",
+        "source": "src/lib/uncertainty.ts",
+        "fillable_now": true
+      },
+      {
+        "id": "open",
+        "register": "aporetic",
+        "meaning": "What would move structure status.",
+        "source": "grammar/grammar.v0.json",
+        "fillable_now": true
+      },
+      {
+        "id": "L",
+        "register": "aporetic",
+        "meaning": "The sentence's ceiling.",
+        "source": "public/registry/claims.v1.json",
+        "fillable_now": true
+      },
+      {
+        "id": "NC",
+        "register": "aporetic",
+        "meaning": "What is not claimed.",
+        "source": "public/registry/non-claims.v1.json",
+        "fillable_now": true
+      }
+    ],
+    "fill_rules": [
+      "A slot that cannot be filled is written UNAVAILABLE, never left out; leaving it out is itself a collapse.",
+      "Dropping any deictic slot is deictic collapse.",
+      "UNAVAILABLE and UNMEASURABLE never become PASS (R-FAIL-CLOSED, R-STRADDLE).",
+      "U_V and U_S are reported apart and never combined.",
+      "Q is never a price, score or sum (R-NO-PRICE, R-NO-SUM).",
+      "A HOLD carries at least one reason, each with what would resolve it.",
+      "A quoted sentence carries L, G and sigma (R-CEILING)."
+    ],
+    "executable": "src/lib/grammar/index.ts",
+    "previous": {
+      "version": "0.2.0",
+      "form": "Under class K, crossing X, on evidence E at tier T: the declared model predicts C; observed O; U_V = v, U_S = s; this sentence's ceiling: L; not claimed: NC-n."
+    }
+  },
+
+  "generative": {
+    "status": "proposed",
+    "executable": "src/lib/grammar/index.ts",
+    "earned": false,
+    "instances": 0,
+    "gloss": "Draft generative counterpart of the admission sentence, for creative actuarial research: a sentence that proposes consequence structure no class has yet. Admission asks whether a crossing may pass; a conjecture asks what structure might exist. It earns nothing until an entry it fills under open is earned by a preregistered run.",
+    "fills_open": [
+      "O-GENERATE",
+      "O-RESERVE",
+      "O-COMMON-MODE",
+      "O-TRANSFER",
+      "O-COHERENCE"
+    ],
+    "order": [
+      "aporetic",
+      "deictic",
+      "fugal",
+      "actuarial",
+      "ludic"
+    ],
+    "form": "From seed s, said by S at t_c from origin G, conjecture sigma: under class K@h, structure M carried from substrate A to substrate B, expected to break at R'; adds paths Pi+ over scope Gamma (step or chain), with shared warrant sources kappa; reserve Q set before t_seal, unpriced; tested against baseline b on sealed world W*, metric fixed at t_seal; graded MATCH, PARTIAL or NO_MATCH; advantage Delta with its interval; falsified if F; this sentence's ceiling: L; not claimed: NC-n.",
+    "compact": "s => S@t_c/G<sigma>: K@h; A->B carries M, breaks at R'; + Pi+ / Gamma, kappa; Q unpriced @ t_seal; vs b | W*; grade; Delta[CI]; falsified if F; L; not NC",
+    "seeds": [
+      "U_S = challenged",
+      "an unmatched observation with an independence basis",
+      "a HOLD reason left unresolved",
+      "a resemblance stop R",
+      "an entry under open"
+    ],
+    "slots": [
+      {
+        "id": "s",
+        "register": "aporetic",
+        "meaning": "The seed: an aporetic state the conjecture starts from (G-SEED)."
+      },
+      {
+        "id": "S",
+        "register": "deictic",
+        "meaning": "Who conjectures: a person, an agent or a formula."
+      },
+      {
+        "id": "t_c",
+        "register": "deictic",
+        "meaning": "When the conjecture was made; before t_seal."
+      },
+      {
+        "id": "G",
+        "register": "deictic",
+        "meaning": "Origin the conjecture is said from."
+      },
+      {
+        "id": "sigma",
+        "register": "deictic",
+        "meaning": "The conjecture as a statement."
+      },
+      {
+        "id": "K@h",
+        "register": "deictic",
+        "meaning": "The class and version hash the conjecture is about."
+      },
+      {
+        "id": "A->B",
+        "register": "fugal",
+        "meaning": "Substrates the structure is carried between."
+      },
+      {
+        "id": "M",
+        "register": "fugal",
+        "meaning": "The structure or motif carried from A to B."
+      },
+      {
+        "id": "R'",
+        "register": "fugal",
+        "meaning": "Where the carried structure is predicted to break."
+      },
+      {
+        "id": "Pi+",
+        "register": "actuarial",
+        "meaning": "Proposed consequence paths not in K."
+      },
+      {
+        "id": "Gamma",
+        "register": "actuarial",
+        "meaning": "Scope: step or chain."
+      },
+      {
+        "id": "kappa",
+        "register": "actuarial",
+        "meaning": "Warrant sources the chain's checks share; none if checked and empty."
+      },
+      {
+        "id": "Q",
+        "register": "actuarial",
+        "meaning": "Reserve for consequence structure not yet seen, set before t_seal, unpriced; at chain scope not a sum of steps'."
+      },
+      {
+        "id": "t_seal",
+        "register": "ludic",
+        "meaning": "When conjecture, reserve, metric and falsifier were sealed; before the reveal."
+      },
+      {
+        "id": "t_reveal",
+        "register": "ludic",
+        "meaning": "When the hidden world was revealed; UNAVAILABLE until then."
+      },
+      {
+        "id": "b",
+        "register": "ludic",
+        "meaning": "Baseline: a stratum-blind fixed formula."
+      },
+      {
+        "id": "W*",
+        "register": "ludic",
+        "meaning": "Sealed world or held-out data the conjecture is graded on."
+      },
+      {
+        "id": "grade",
+        "register": "ludic",
+        "meaning": "MATCH, PARTIAL or NO_MATCH against the hidden structure; UNAVAILABLE before the reveal."
+      },
+      {
+        "id": "Delta",
+        "register": "ludic",
+        "meaning": "Advantage over b with its interval, written 'd [lo, hi]'; UNAVAILABLE before the reveal."
+      },
+      {
+        "id": "F",
+        "register": "ludic",
+        "meaning": "The falsifier, stated at t_seal."
+      },
+      {
+        "id": "L",
+        "register": "aporetic",
+        "meaning": "The sentence's ceiling."
+      },
+      {
+        "id": "NC",
+        "register": "aporetic",
+        "meaning": "What is not claimed."
+      }
+    ],
+    "rules": [
+      {
+        "id": "G-SEED",
+        "statement": "A conjecture without a seed is ill formed: generation starts from what admission could not settle, not from fluency."
+      },
+      {
+        "id": "G-SEAL",
+        "statement": "A conjecture, reserve, metric or falsifier fixed at or after the reveal is void.",
+        "related": "P-PREREGISTER"
+      },
+      {
+        "id": "G-BASELINE",
+        "statement": "No claim without a baseline; the claim's label stays proposed unless the lower bound of Delta is above 0.",
+        "related": "O-GENERATE"
+      },
+      {
+        "id": "G-NO-DIRECT-PATH",
+        "statement": "Proposed paths never enter a class directly; they enter only as a new class version that passes admission.",
+        "related": "P-REASSESS"
+      },
+      {
+        "id": "G-RESERVE",
+        "statement": "The reserve is not a price, and a chain's reserve is not the sum of its steps'.",
+        "related": "R-NO-PRICE"
+      },
+      {
+        "id": "G-COMMON-MODE",
+        "statement": "If kappa is not empty, an independence model is invalid for the chain.",
+        "related": "R-COMMON-MODE"
+      },
+      {
+        "id": "G-ATTRIBUTION",
+        "statement": "Consequence is attributed to a step or a chain only on a test that can tell them apart.",
+        "related": "R-ATTRIBUTION"
+      },
+      {
+        "id": "G-TRANSFER",
+        "statement": "A new substrate reuses the existing verdict sets and adds only an oracle.",
+        "related": "O-TRANSFER"
+      }
+    ],
+    "loop": "An admission sentence that ends in HOLD, U_S = challenged or a resemblance stop seeds a conjecture; a conjecture graded MATCH with the lower bound of Delta above 0 becomes a new class version K@h', which is admitted by the admission sentence.",
+    "next": [
+      "D11 on D9's engine (O-COMMON-MODE)",
+      "a reserve-coverage direction against a fixed-formula baseline (O-RESERVE)",
+      "D12, the impossible chain: locate a planted seam where every step passes the gate alone (O-COHERENCE)"
+    ]
+  },
+
+  "open": [
+    { "id": "O-COMMON-MODE", "statement": "Warrant-source correlation makes a chain's risk exceed what an independence model predicts: checks that share a source miss together, so a failure passes every check far more often than the product of their miss rates, and shared sources fatten the tail of aggregate loss. Not R(chain) > sum of R(step): if a chain fails when any step fails, its failure probability is at most the sum of the steps' (Boole's inequality), whatever the correlation. Where consequence compounds along a chain, that is a claim about severity and needs its own test.", "would_earn_it": "A preregistered run, proposed as D11 on D9's engine, comparing chains of checks that share one source with chains of independent checks on worlds with planted failures, and measuring how often a failure passes every check against the independence prediction. Falsified if shared-source chains miss no more often than independent ones." },
+    { "id": "O-RESERVE", "statement": "Reserve, don't price: hold an explicit allowance for consequence structure not yet seen, at the level of the chain rather than the step, without producing a premium.", "would_earn_it": "A preregistered direction in which the reserve, set before the reveal, covers the omitted paths a sealed world contains at a stated rate, against a fixed-formula baseline." },
+    { "id": "O-GENERATE", "statement": "An agent proposes consequence structure better than a fixed statistic does.", "would_earn_it": "A preregistered run in which an agent's advantage over a stratum-blind fixed formula has a lower bound above 0. Not earned: D7 (simple worlds) and D9 (planted interaction and timing structure, C-122) both found the formula ranked better, though in D9 the agent was best on effects needing both fields (NC-34)." },
+    { "id": "O-TRANSFER", "statement": "Verdict sets transfer across substrates; oracles do not.", "would_earn_it": "A fourth substrate added with no new verdict set, only a new oracle, and its own falsifiable test." },
+    { "id": "O-COHERENCE", "statement": "Local consistency does not imply global coherence: a chain can admit every step at the gate and still compose into an impossible whole, because the contradiction lives only across the run (a referent, sign or anchor that drifts a little at each step), never at any one crossing. The gate checks one crossing at a time, and L-UNION shows that composing checks at the gate generates no new structure, so the gate as built cannot see this. Not a claim that such chains occur in deployed systems; the image that prompted it (an impossible-object drawing whose columns turn from convex to concave without a seam) is a picture of the failure mode, not evidence of it.", "would_earn_it": "A preregistered run on sealed worlds built as impossible chains: every step passes the gate alone, and a contradiction is planted at a hidden seam where an anchor drifts across the chain. Reconstructors (agent and a stratum-blind fixed formula) predict the seam's location before the reveal; graded MATCH, PARTIAL or NO_MATCH against the planted seam, with controls of coherent chains that have no seam. Earned if seam detection beats the coherent-chain false-alarm rate with a lower bound above 0; falsified if no reconstructor locates seams above that rate. Drafted as D12 (public/registry/research/direction/d12.preregistration.json, C-126)." }
+  ],
+
+  "extraction": {
+    "statement": "This folder becomes its own repository only when both hold.",
+    "conditions": [
+      "At least one entry under open is earned by a preregistered run.",
+      "Something outside this repository uses the grammar."
+    ],
+    "method": "git subtree split --prefix=grammar, which keeps this folder's history and its links back to the evidence."
+  }
+}
