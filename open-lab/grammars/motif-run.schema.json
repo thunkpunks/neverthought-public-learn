@@ -1,0 +1,361 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:neverthought:schema:motif-run:0.1",
+  "title": "Neverthought motif run v0.1",
+  "description": "A bounded browser-adapter export profile. Structural validity establishes no physical effect, external authority, independence or correctness of the reported measurement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "run_id",
+    "recorded_at",
+    "experiment",
+    "adapter_version",
+    "fixture",
+    "observation_rule",
+    "intervention",
+    "programmed",
+    "measured",
+    "derived_wav",
+    "footing",
+    "standing",
+    "limits"
+  ],
+  "properties": {
+    "schema": {
+      "const": "neverthought.motif.run.v0.1"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "experiment": {
+      "const": "NT-ROSETTA-ONSET-OFFSET"
+    },
+    "adapter_version": {
+      "const": "0.1.0"
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_commit",
+        "reference_archive_sha256",
+        "original_wav_sha256",
+        "original_midi_sha256",
+        "original_excerpt_wav_sha256",
+        "declared_source_operation"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F"
+          ]
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "reference_archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_wav_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_midi_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "original_excerpt_wav_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "declared_source_operation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "observation_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "event_percent",
+        "cue_percent",
+        "peak_basis",
+        "sample_rate_hz",
+        "origin_sample",
+        "window_frames",
+        "period_samples"
+      ],
+      "properties": {
+        "kind": {
+          "const": "first_absolute_PCM_sample_strictly_greater_than_channel_peak_fraction"
+        },
+        "event_percent": {
+          "enum": [
+            2.5,
+            50
+          ]
+        },
+        "cue_percent": {
+          "enum": [
+            2.5,
+            50
+          ]
+        },
+        "peak_basis": {
+          "const": "entire_available_excerpt"
+        },
+        "sample_rate_hz": {
+          "const": 48000
+        },
+        "origin_sample": {
+          "const": 24000
+        },
+        "window_frames": {
+          "type": "integer",
+          "minimum": 14400
+        },
+        "period_samples": {
+          "const": 28800
+        }
+      }
+    },
+    "intervention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "sample_shifts",
+        "note"
+      ],
+      "properties": {
+        "name": {
+          "enum": [
+            "identity",
+            "event_plus_one_tick",
+            "translate_both_24_ticks",
+            "event_snap_120_ticks"
+          ]
+        },
+        "sample_shifts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "event",
+            "cue"
+          ],
+          "properties": {
+            "event": {
+              "type": "integer"
+            },
+            "cue": {
+              "type": "integer"
+            }
+          }
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "programmed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_sample",
+        "cue_sample",
+        "gap_samples"
+      ],
+      "properties": {
+        "event_sample": {
+          "type": "integer"
+        },
+        "cue_sample": {
+          "type": "integer"
+        },
+        "gap_samples": {
+          "type": "integer"
+        }
+      }
+    },
+    "measured": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_sample",
+        "cue_sample",
+        "gap_samples",
+        "event_delay_samples",
+        "cue_delay_samples",
+        "gap_error_samples"
+      ],
+      "properties": {
+        "event_sample": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cue_sample": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gap_samples": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "event_delay_samples": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "cue_delay_samples": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "gap_error_samples": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "derived_wav": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "digest_status",
+        "bytes"
+      ],
+      "properties": {
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "digest_status": {
+          "enum": [
+            "COMPUTED_ON_EXPORTED_PCM",
+            "UNAVAILABLE"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 44
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sha256": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "digest_status": {
+                "const": "UNAVAILABLE"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "digest_status": {
+                "const": "COMPUTED_ON_EXPORTED_PCM"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "footing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "regime",
+        "acquisition",
+        "observer",
+        "independence"
+      ],
+      "properties": {
+        "regime": {
+          "const": "in_silico"
+        },
+        "acquisition": {
+          "const": "frozen_synthetic_PCM_fixture"
+        },
+        "observer": {
+          "const": "motif-core.js local browser adapter"
+        },
+        "independence": {
+          "const": "NOT_ESTABLISHED"
+        }
+      }
+    },
+    "standing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "external_authority",
+        "perceptual_claim",
+        "physical_effect"
+      ],
+      "properties": {
+        "kind": {
+          "const": "LOCAL_MEASUREMENT"
+        },
+        "external_authority": {
+          "const": "NOT_ASSESSED"
+        },
+        "perceptual_claim": {
+          "const": "NOT_TESTED"
+        },
+        "physical_effect": {
+          "const": "NOT_TESTED"
+        }
+      }
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

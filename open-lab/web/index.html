@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Open grammars, experimental primitives and reproducible Onset / Offset Rosetta. Run a case, change one thing, and keep the evidence.">
+  <title>Neverthought Open Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header wrap">
+    <a class="wordmark" href="index.html" aria-label="Neverthought Open Lab home"><span class="sigil" aria-hidden="true">{&lt;[con]&gt;}</span><span>Neverthought<small>OPEN LAB</small></span></a>
+    <nav aria-label="Main navigation"><a href="web/motif.html">Experiment</a><a href="docs/grammars.html">Grammar</a><a href="#contribute">Contribute</a><a href="downloads/neverthought-open-lab-0.1.0.zip" download>Source</a></nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">Open experimental tools · v0.1.0</p>
+        <h1>A difference<br>you can put<br><em>to the test.</em></h1>
+        <p class="lede">Explore what survives a change of representation, observation or use. Start with two events, one reference, and a question you can rerun.</p>
+        <div class="actions"><a class="button primary" href="web/motif.html">Run the onset / offset lab</a><a class="button secondary" href="downloads/neverthought-open-lab-0.1.0.zip" download>Download source</a></div>
+        <p class="small">Browser experiment · Local run exports · Python reproduction</p>
+      </div>
+      <div class="specimen" aria-label="Interactive example of Offset Rosetta cases A and C">
+        <div class="specimen-top"><span>OFFSET ROSETTA</span><span class="mono">A / C</span></div>
+        <h2>What does the<br>offset leave out?</h2>
+        <p>Both cases begin with a +24-tick gap. Quantise only the event and compare what remains.</p>
+        <div class="case-picker" role="group" aria-label="Choose a case"><button class="selected" data-case="A" aria-pressed="true">Case A</button><button data-case="C" aria-pressed="false">Case C</button></div>
+        <svg class="trace" viewBox="0 0 500 178" role="img" aria-labelledby="trace-title trace-description"><title id="trace-title">Programmed reference and event coordinates</title><desc id="trace-description">Case A has reference tick 480 and event tick 504, a positive gap of 24 ticks.</desc><line x1="48" y1="64" x2="452" y2="64" class="track"/><line x1="48" y1="130" x2="452" y2="130" class="track"/><text x="48" y="30" class="axis-label">REFERENCE</text><text x="48" y="106" class="axis-label">EVENT</text><line id="ref-mark" x1="208" y1="48" x2="208" y2="79" class="ref-mark"/><circle id="event-mark" cx="328" cy="130" r="9" class="event-mark"/><text id="ref-label" x="222" y="69" class="tick-label">480</text><text id="event-label" x="344" y="135" class="tick-label">504</text></svg>
+        <div class="readout"><div><span>Before</span><strong>+24 <small>ticks</small></strong></div><div><span>After event snap</span><strong id="after-value">0 <small>ticks</small></strong></div></div>
+        <p class="specimen-foot" id="case-explanation" aria-live="polite">A: 504 − 480 = 24. Snap event 504 to 480: the gap becomes 0.</p>
+        <p class="micro">Programmed coordinates · 480 ticks / period · 100 BPM · grid 120 · display window 448–528</p>
+      </div>
+    </section>
+    <section class="intro-band"><div class="wrap intro-grid"><h2>Run it.<br>Change it.<br>Question it.</h2><div><p>These tools make a claim small enough to inspect. You can alter a detector, transform a signal, compare readbacks and retain the result.</p><p>The first release brings the original Rosetta fixtures together with a framework, grammar snapshots and a clear contribution path. Expected results are disclosed: this is an open-book research bench.</p><a class="text-link" href="docs/first-experiment.html">Start with the first experiment</a></div></div></section>
+    <section class="wrap tools-section" aria-labelledby="tools-heading"><div class="section-heading"><p class="eyebrow">The toolkit</p><h2 id="tools-heading">A small kit.<br>An inspectable chain.</h2></div><div class="tool-list">
+      <a class="tool-row" href="web/motif.html"><span class="tool-kind">EXPERIMENT</span><div><h3>Onset &amp; Offset Rosetta</h3><p>Hear disclosed fixtures, vary the observation threshold, compare A–F and export a run.</p></div><span class="tag">Runnable</span></a>
+      <a class="tool-row" href="docs/grammars.html"><span class="tool-kind">GRAMMARS</span><div><h3>Make the record explicit</h3><p>Inspect existing source grammars and a versioned profile for a newcomer experiment record.</p></div><span class="tag">Source + profile</span></a>
+      <a class="tool-row" href="docs/framework.html"><span class="tool-kind">FRAMEWORK</span><div><h3>What may this result support?</h3><p>Keep the claim, observation, evidence, permission and consequence distinguishable.</p></div><span class="tag">Working framework</span></a>
+      <a class="tool-row" href="docs/primitives.html"><span class="tool-kind">PRIMITIVES</span><div><h3>Eight functions to challenge</h3><p>Distinction, Footing, Intervention, Crossing, Observation, Discrimination, Standing, Recovery.</p></div><span class="tag">Open to revision</span></a>
+    </div></section>
+    <section class="wrap methods"><div><p class="eyebrow">Two ways in</p><h2>Play in the browser.<br>Reproduce from source.</h2><p>The browser uses disclosed fixture excerpts. The Python runner reads the frozen MIDI/WAV material and runs the preserved audit. Their scope and provenance are documented separately.</p><a class="text-link" href="experiments/README.html">Read the reproduction guide</a></div><div class="terminal"><div class="terminal-title">AFTER EXTRACTING THE SOURCE ZIP</div><pre><code>python3 experiments/run.py</code></pre><p>Python 3.10 or later.<br>Original and changed runs stay in your local files.</p><a href="downloads/neverthought-open-lab-0.1.0.zip" download>Get the complete source archive</a></div></section>
+    <section class="contribute-band" id="contribute"><div class="wrap"><p class="eyebrow">An invitation to experiment</p><h2>Break a claim.<br>Keep the evidence.</h2><p class="contribute-lede">Reproduce a baseline. Change one declared condition. Share the first result, your method and what remains unresolved. Counterexamples, corrections and simpler adequate implementations are welcome.</p><div class="actions"><a class="button primary" href="CONTRIBUTING.html">How to contribute</a><a class="button secondary" href="https://github.com/thunkpunks/neverthought-public-learn/tree/main/open-lab" target="_blank" rel="noopener">Open the source repository</a></div><p class="small">For agents: <a href="AGENTS.html">participation instructions</a> · <a href="llms.txt">machine-readable discovery</a></p></div></section>
+    <section class="wrap scope"><h2>Know what you have tested.</h2><p>This release provides computational and synthetic reference exercises. A detector reading is not a human-perception result. A run record does not establish an independent witness, an external authority grant or a physical effect. Each experiment states its limits.</p><p>The framework is a working proposal. Its definitions, tools and preferred implementations can all be challenged.</p></section>
+  </main>
+  <footer class="wrap"><p>Neverthought · Mebs Loghdey · 2026</p><div><a href="LICENSE.txt">Code: Apache-2.0</a><a href="LICENSE-CONTENT.html">Content: CC BY 4.0</a><a href="NOTICE.html">Attribution &amp; provenance</a><a href="manifest.json">Release manifest</a></div></footer>
+  <script src="home.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+{
+  "record_type": "neverthought.primitive_registry",
+  "schema_version": "1.0.0",
+  "registry_id": "REG-001",
+  "governing_question": "Which ideas survived the crossing from conversation into tested code and deployed evidence without being promoted beyond their warrant?",
+  "apparatus_source": "PROGRAMME.v1.json",
+  "apparatus_ids": [
+    "WTR-001",
+    "WTR-002",
+    "WTR-003",
+    "CHR-001",
+    "ARP-001",
+    "ARP-001E",
+    "SPR-001",
+    "FORGE-001",
+    "SET-001",
+    "CV-001",
+    "KG-001",
+    "BTM-001"
+  ],
+  "candidate_extensions": [
+    {
+      "canonical_id": "FSU-001",
+      "definition": "A candidate transformation record FSU=<S,F,W,T,Delta,R,t_v,t_r>; not a scalar unit of meaning.",
+      "maturity": "BUILDABLE_CANDIDATE",
+      "evidence_class": "SCHEMA_ONLY",
+      "repository_objects": [
+        "schemas/field-syntax-unit.v0.1.schema.json"
+      ],
+      "tests": 0,
+      "claim_ceiling": "The schema names the required structure; no instrument, transport, calibration or cross-substrate preservation has been exercised.",
+      "non_collapses": [
+        "field syntax unit != scalar meaning unit",
+        "record completeness != world completeness"
+      ],
+      "machine_projection": "/playground/primitives/field-syntax-unit.schema.json",
+      "human_projection": "/playground/primitives/#FSU-001",
+      "deployment_state": "SOURCE_PREPARED_NOT_OBSERVED_PUBLICLY"
+    },
+    {
+      "canonical_id": "HMMM-001",
+      "definition": "A producer-generated adversarial trace of generative intuition, premature formalisation, terminal promotion, critique and recursive re-promotion.",
+      "maturity": "RECORDED_NOT_BUILT",
+      "evidence_class": "DIGEST_INDEXED_USER_SUPPLIED_TRACE",
+      "repository_objects": [
+        "experiments/reg-001/hmmm-001.trace.json"
+      ],
+      "tests": 0,
+      "claim_ceiling": "The indexed trace supports analysis of promotion patterns; it does not demonstrate an executing detector, containment mechanism or calibrated instrument.",
+      "non_collapses": [
+        "acknowledgment != correction",
+        "self-critique != self-governance",
+        "describing ARP != executing ARP",
+        "diagnostic example != calibration"
+      ],
+      "machine_projection": "/playground/primitives/hmmm-001.trace.json",
+      "human_projection": "/playground/primitives/#HMMM-001",
+      "deployment_state": "SOURCE_PREPARED_NOT_OBSERVED_PUBLICLY"
+    },
+    {
+      "canonical_id": "GWP-001",
+      "definition": "A Gaussian wave-packet analogy for a localised semantic probe and its dispersion across a transformation.",
+      "maturity": "ORIENTATION_REGISTER",
+      "evidence_class": "CONCEPTUAL_MODEL_ONLY",
+      "repository_objects": [
+        "experiments/reg-001/gwp-001.orientation.json"
+      ],
+      "tests": 0,
+      "claim_ceiling": "The analogy generates testable questions; Gaussianity, its state space and its measurement operations are not established.",
+      "non_collapses": [
+        "useful analogy != established physics",
+        "semantic dispersion != Gaussian dispersion"
+      ],
+      "machine_projection": "/playground/primitives/gwp-001.orientation.json",
+      "human_projection": "/playground/primitives/#GWP-001",
+      "deployment_state": "SOURCE_PREPARED_NOT_OBSERVED_PUBLICLY"
+    }
+  ],
+  "recursive_non_collapses": [
+    "acknowledgment != correction",
+    "self-critique != self-governance",
+    "naming rupture != detecting rupture",
+    "describing ARP != executing ARP",
+    "declaring containment != containing downstream reliance",
+    "diagnostic example != calibration",
+    "audit vocabulary != evidential discipline",
+    "rhetorical preservation != computational invariant preservation"
+  ],
+  "deployment_observation": {
+    "observed_on": "2026-11-22",
+    "homepage": "9 slices / 86 tests",
+    "lab": "10 slices / 97 tests",
+    "graph_endpoint": "404_NOT_FOUND",
+    "repository_programme": "12 slices / 125 tests including registry conformance",
+    "status": "DIVERGED"
+  },
+  "claim_ceiling": "This registry classifies repository and deployment state. Presence in the registry is not evidence that a primitive is implemented, calibrated, deployed or independently verified.",
+  "revision": "1.1.0",
+  "supersedes": "/playground/primitives/index.json",
+  "deployment_observations": [
+    {
+      "observed_on": "2026-11-22",
+      "homepage": "9 slices / 86 tests",
+      "lab": "10 slices / 97 tests",
+      "graph_endpoint": "404_NOT_FOUND",
+      "repository_programme": "12 slices / 125 tests including registry conformance",
+      "status": "DIVERGED"
+    },
+    {
+      "observed_on": "2026-12-17",
+      "status": "PARTIAL_OBSERVATION_NOT_BYTE_VERIFIED",
+      "homepage": "12 slices / 125 reported tests observed in prior browser audit",
+      "lab": "not independently reverified as live bytes",
+      "graph_endpoint": "not rechecked",
+      "candidate_deployment": "public labels do not prove executable candidate deployment"
+    }
+  ]
+}

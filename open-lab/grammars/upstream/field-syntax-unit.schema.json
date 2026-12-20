@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neverthought.net/schemas/field-syntax-unit.v0.1.schema.json",
+  "title": "Field Syntax Unit candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["record_type", "schema_version", "unit_id", "stimulus", "frame", "warrant", "transformation", "delta", "residue", "valid_time", "record_time", "claim_ceiling"],
+  "properties": {
+    "record_type": {"const": "neverthought.field_syntax_unit"},
+    "schema_version": {"const": "0.1.0"},
+    "unit_id": {"type": "string", "minLength": 1},
+    "stimulus": {"type": "object"},
+    "frame": {"type": "object"},
+    "warrant": {"type": "object"},
+    "transformation": {"type": "object"},
+    "delta": {"type": "object"},
+    "residue": {"type": "array", "items": {"type": "object"}},
+    "valid_time": {"type": "object", "required": ["from", "until"], "properties": {"from": {"type": "string", "format": "date-time"}, "until": {"type": ["string", "null"], "format": "date-time"}}, "additionalProperties": false},
+    "record_time": {"type": "string", "format": "date-time"},
+    "claim_ceiling": {"type": "string", "minLength": 1}
+  }
+}

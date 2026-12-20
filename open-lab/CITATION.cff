@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this experimental toolkit when using its code or fixtures."
+title: "Neverthought Open Lab: Onset and Offset Rosetta"
+type: software
+version: 0.1.0
+date-released: 2026-12-20
+authors:
+  - family-names: Loghdey
+    given-names: Mebs
+    affiliation: Neverthought
+url: "https://neverthought-open-lab.mebsloghdey.chatgpt.site"
+abstract: "A public experimental reference toolkit with open grammars, an eight-function framework, and reproducible Onset and Offset Rosetta motifs."
+
